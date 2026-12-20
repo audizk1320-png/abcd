@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="陳伯勛的個人介紹網站，分享工作經歷、資訊管理學習歷程，以及自己種植與照顧鹿角蕨的興趣。">
+  <title>陳伯勛｜個人介紹</title>
+  <style>
+    :root {
+      --green: #234b3b;
+      --green-dark: #173528;
+      --green-soft: #e8efe9;
+      --cream: #f7f5ef;
+      --paper: #fffefa;
+      --brown: #a77d58;
+      --text: #28332d;
+      --muted: #68746c;
+      --shadow: 0 14px 36px rgba(30, 55, 42, .09);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--cream);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.8;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(247,245,239,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e5e4dc;
+    }
+    .nav {
+      max-width: 1100px; margin: auto; padding: 12px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand { color: var(--green); font-weight: 800; letter-spacing: .08em; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 17px; font-size: .9rem; color: #526057; }
+    .nav-links a:hover { color: var(--brown); }
+    .hero {
+      min-height: 570px; display: grid; place-items: center;
+      padding: 80px 22px;
+      color: white;
+      background:
+        linear-gradient(110deg, rgba(20,49,36,.94), rgba(35,75,59,.76)),
+        radial-gradient(circle at 80% 20%, #8da58a, #234b3b 55%);
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: "♧"; position: absolute; right: 7%; bottom: -150px;
+      font-family: Georgia, serif; font-size: 440px; line-height: 1;
+      color: rgba(255,255,255,.055); transform: rotate(-18deg); pointer-events: none;
+    }
+    .hero-inner { width: min(100%, 1000px); position: relative; z-index: 1; }
+    .eyebrow { color: #d7dfd2; letter-spacing: .2em; font-size: .82rem; font-weight: 700; }
+    h1 { margin: 12px 0 8px; font-size: clamp(2.8rem, 8vw, 5.4rem); line-height: 1.15; letter-spacing: .06em; }
+    .hero-subtitle { font-size: clamp(1rem, 2.5vw, 1.35rem); color: #e1e9df; margin: 0 0 25px; }
+    .hero-intro { max-width: 650px; color: #edf1eb; font-size: 1.04rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-block; border: 1px solid rgba(255,255,255,.7);
+      padding: 10px 20px; border-radius: 999px; color: white;
+      transition: .2s ease; cursor: pointer; background: transparent; font: inherit;
+    }
+    .button.primary { background: #f4f0e6; color: var(--green-dark); border-color: #f4f0e6; }
+    .button:hover { transform: translateY(-2px); opacity: .9; }
+    main { max-width: 1050px; margin: auto; padding: 65px 22px 90px; }
+    section { scroll-margin-top: 85px; margin-bottom: 72px; }
+    .section-heading { margin-bottom: 25px; }
+    .section-heading span { color: var(--brown); letter-spacing: .16em; font-size: .78rem; font-weight: 800; }
+    h2 { color: var(--green); margin: 3px 0 0; font-size: clamp(1.7rem, 4vw, 2.35rem); }
+    .lead { color: var(--muted); max-width: 760px; margin-top: 8px; }
+    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; align-items: stretch; }
+    .panel, .card {
+      background: var(--paper); border: 1px solid #e9e8df; border-radius: var(--radius);
+      padding: 26px; box-shadow: var(--shadow);
+    }
+    .profile-mark {
+      min-height: 245px; border-radius: var(--radius); padding: 28px;
+      color: white; display: flex; flex-direction: column; justify-content: end;
+      background: linear-gradient(145deg, #789078, #315b45 62%, #1d3e2e);
+      overflow: hidden; position: relative;
+    }
+    .profile-mark::before { content: "葉"; position: absolute; right: 20px; top: -65px; font-size: 230px; color: rgba(255,255,255,.12); }
+    .profile-mark strong { font-size: 1.8rem; position: relative; }
+    .profile-mark small { color: #e3ece2; position: relative; }
+    .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
+    .fact { background: var(--green-soft); border-radius: 14px; padding: 13px 15px; }
+    .fact b { display: block; color: var(--green); font-size: .85rem; }
+    .fact span { font-size: .95rem; }
+    .timeline { border-left: 2px solid #cbd8cc; margin-left: 8px; padding-left: 25px; }
+    .timeline-item { position: relative; margin: 0 0 25px; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -33px; top: 8px; width: 13px; height: 13px;
+      border-radius: 50%; background: var(--brown); border: 3px solid var(--cream);
+    }
+    .timeline-item h3, .card h3 { color: var(--green); margin: 0 0 7px; }
+    .timeline-item p, .card p { margin: 0; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .card { box-shadow: none; transition: transform .2s, box-shadow .2s; }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .card-icon { font-size: 1.7rem; margin-bottom: 10px; }
+    .fern-feature {
+      display: grid; grid-template-columns: .9fr 1.1fr; gap: 22px; align-items: stretch;
+    }
+    .fern-art {
+      min-height: 320px; border-radius: var(--radius); overflow: hidden; position: relative;
+      background:
+        radial-gradient(ellipse at 50% 40%, rgba(185,205,167,.85), transparent 22%),
+        radial-gradient(ellipse at 40% 55%, #6c916d 0 13%, transparent 14%),
+        radial-gradient(ellipse at 65% 60%, #3d6b4d 0 16%, transparent 17%),
+        linear-gradient(145deg, #d9dfcf, #8ba58a 48%, #315b45);
+      display: grid; place-items: center;
+    }
+    .fern-art::before { content: "🌿"; font-size: 8rem; filter: drop-shadow(0 12px 12px rgba(0,0,0,.2)); }
+    .fern-art::after { content: "MY HOBBY"; position: absolute; bottom: 18px; left: 22px; color: white; letter-spacing: .22em; font-size: .75rem; font-weight: 800; }
+    .quote {
+      margin-top: 20px; border-left: 4px solid var(--brown); padding: 12px 18px;
+      background: #f5f1e8; color: var(--green-dark); border-radius: 0 12px 12px 0;
+    }
+    .goal-box { background: var(--green); color: white; border-radius: var(--radius); padding: 30px; }
+    .goal-box h3 { margin-top: 0; font-size: 1.35rem; }
+    .goal-box p { color: #e0e9df; margin-bottom: 0; }
+    .contact { text-align: center; background: #ebece4; padding: 35px 22px; border-radius: var(--radius); }
+    .contact p { color: var(--muted); }
+    footer { text-align: center; padding: 25px; color: #758078; font-size: .85rem; border-top: 1px solid #e5e4dc; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    #topButton {
+      position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px;
+      border: 0; border-radius: 50%; background: var(--green); color: white;
+      font-size: 1.2rem; cursor: pointer; box-shadow: var(--shadow); display: none;
+    }
+    #topButton.visible { display: block; }
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      .nav-links { gap: 10px 14px; }
+      .hero { min-height: 500px; }
+      .about-grid, .fern-feature { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+      main { padding-top: 45px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="主要導覽">
+      <a class="brand" href="#home">CHEN BO XUN</a>
+      <div class="nav-links">
+        <a href="#about">關於我</a>
+        <a href="#experience">工作經歷</a>
+        <a href="#learning">學習歷程</a>
+        <a href="#hobby">我的興趣</a>
+        <a href="#future">未來目標</a>
+      </div>
+    </nav>
+  </header>
+
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <div class="eyebrow">MY PERSONAL PROFILE</div>
+      <h1>陳伯勛</h1>
+      <p class="hero-subtitle">認真負責・團隊合作・持續學習</p>
+      <p class="hero-intro">
+        從工作經驗累積實務能力，透過資訊管理學習探索新的可能；
+        在忙碌生活中，也保留一份對鹿角蕨與自然植物的熱愛。
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="#about">認識我</a>
+        <a class="button" href="#hobby">看看我的興趣</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="reveal">
+      <div class="section-heading"><span>01 / ABOUT ME</span><h2>關於我</h2></div>
+      <div class="about-grid">
+        <div class="panel">
+          <p>大家好，我是陳伯勛，目前就讀正修科技大學資訊管理相關科系。我是一個認真負責、重視團隊合作的人，面對工作與生活中的任務，習慣以負責任的態度處理，也重視溝通協調與彼此支持。</p>
+          <p>我相信良好的成果不只來自個人能力，也需要團隊共同努力。面對新的挑戰，我願意保持學習的態度，讓自己持續進步。</p>
+          <div class="facts">
+            <div class="fact"><b>姓名</b><span>陳伯勛</span></div>
+            <div class="fact"><b>就讀學校</b><span>正修科技大學</span></div>
+            <div class="fact"><b>學習領域</b><span>資訊管理</span></div>
+            <div class="fact"><b>個人特質</b><span>認真負責、團隊合作</span></div>
+          </div>
+        </div>
+        <div class="profile-mark">
+          <strong>持續學習，持續成長。</strong>
+          <small>把每一次經驗，變成下一步的養分。</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="reveal">
+      <div class="section-heading"><span>02 / EXPERIENCE</span><h2>工作經歷</h2></div>
+      <div class="panel">
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>宏華國際｜隊長</h3>
+            <p>累積約十年的工作經驗，參與日常業務執行、團隊協調、工作分配、進度掌握及問題處理。</p>
+          </div>
+          <div class="timeline-item">
+            <h3>團隊合作與問題處理</h3>
+            <p>在工作中學習溝通協調、安排任務及帶領團隊共同完成目標，也從不同情況中累積實務經驗。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="learning" class="reveal">
+      <div class="section-heading"><span>03 / LEARNING</span><h2>學習歷程</h2></div>
+      <p class="lead">透過資訊管理相關課程，逐步認識資訊科技在工作與生活中的應用，並嘗試將所學轉化為實際能力。</p>
+      <div class="cards">
+        <article class="card"><div class="card-icon">🗄️</div><h3>資料庫與資訊系統</h3><p>學習資料整理、資料庫概念及資訊系統如何協助組織管理資訊。</p></article>
+        <article class="card"><div class="card-icon">💻</div><h3>程式與網站開發</h3><p>接觸程式設計及網頁技術，理解如何透過程式建立實用的數位工具。</p></article>
+        <article class="card"><div class="card-icon">🤖</div><h3>AI與數位應用</h3><p>認識人工智慧及數位工具，思考如何應用科技提升效率與解決問題。</p></article>
+      </div>
+    </section>
+
+    <section id="hobby" class="reveal">
+      <div class="section-heading"><span>04 / MY HOBBY</span><h2>我的興趣｜鹿角蕨</h2></div>
+      <div class="fern-feature">
+        <div class="fern-art" role="img" aria-label="以綠色植物意象呈現鹿角蕨興趣的裝飾圖"></div>
+        <div class="panel">
+          <p>我的興趣是鹿角蕨。從疫情期間開始，我透過社群媒體接觸到鹿角蕨，逐漸對這種植物產生興趣。從最初欣賞它特殊的葉片造型，到現在自己種植並照顧，鹿角蕨已經成為生活中很特別的一項嗜好。</p>
+          <p>我喜歡的品種是 <em>Platycerium veitchii 'Auburn River'</em>。它是我特別感興趣、也想持續認識與照顧的鹿角蕨品種。透過自己的種植經驗，以及社群上的交流與資訊分享，我希望慢慢累積更多照顧植物的知識。</p>
+          <p>照顧鹿角蕨讓我學習觀察植物的變化，也提醒自己在忙碌的工作與學習生活中，適時放慢步調、保持耐心，享受培養興趣的過程。</p>
+          <div class="quote">從社群上的初次認識，到親手種植與照顧，讓興趣成為生活的一部分。</div>
+        </div>
+      </div>
+      <div class="cards fern-cards" style="margin-top:18px">
+        <article class="card">
+          <div class="card-icon">🌱</div>
+          <h3>我的種植日常</h3>
+          <p>自己種植並持續照顧鹿角蕨，從日常觀察中累積經驗。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🌿</div>
+          <h3>喜愛的品種</h3>
+          <p><em>Platycerium veitchii 'Auburn River'</em></p>
+        </article>
+        <article class="card">
+          <div class="card-icon">📷</div>
+          <h3>植物紀錄</h3>
+          <p>未來可加入自己的植株照片、成長紀錄及照顧心得。</p>
+        </article>
+      </div>
+      <p class="lead">品種名稱採用你提供的寫法。建議後續放入自己的植株照片，讓這個專區更真實，也更能呈現你的個人特色。</p>
+    </section>
+
+    <section id="future" class="reveal">
+      <div class="section-heading"><span>05 / FUTURE GOALS</span><h2>未來目標</h2></div>
+      <div class="goal-box">
+        <h3>結合工作經驗與資訊專業</h3>
+        <p>未來希望持續精進資訊管理、程式設計、人工智慧及網站開發等能力，並將多年工作經驗與資訊專業結合，運用數位工具改善日常業務、提升工作效率及問題解決能力。我相信只要保持學習，就能在工作與專業領域持續成長。</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="contact">
+        <div class="section-heading"><span>06 / THANK YOU</span><h2>謝謝認識我</h2></div>
+        <p>每一段工作經驗、每一次學習，以及每一份生活興趣，都是成長的一部分。</p>
+        <p>期待未來能把所學應用在更多地方，持續探索新的可能。</p>
+        <!-- 將下方 # 替換成自己的 GitHub 個人頁面網址 -->
+        <a class="button" style="background:var(--green);border-color:var(--green)" href="https://github.com/" target="_blank" rel="noopener noreferrer">前往 GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> 陳伯勛｜個人介紹網站</footer>
+  <button id="topButton" aria-label="回到頁面頂端" title="回到頂端">↑</button>
+
+  <script>
+    // 區塊進入畫面時淡入
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add('show'));
+    }
+
+    // 回到頂端按鈕
+    const topButton = document.getElementById('topButton');
+    window.addEventListener('scroll', () => {
+      topButton.classList.toggle('visible', window.scrollY > 450);
+    });
+    topButton.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
